@@ -1,0 +1,5 @@
+*.class
+reports/*.csv
+.DS_Store
+.idea/
+.vscode/

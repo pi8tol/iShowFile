@@ -1,3 +1,7 @@
+package tests;
+
+import detector.SignatureDetector;
+import scanner.FileScanner;
 import java.nio.file.Path;
 
 public class SignatureDetectorTest {
@@ -128,7 +132,7 @@ public class SignatureDetectorTest {
         // Test 12: PDF extension
         check(
             "Recognize PDF extension",
-            SignatureDetector.getExpectedFormat(
+            FileScanner.getExpectedFormat(
                 Path.of("document.pdf")
             ).equals("PDF")
         );
@@ -136,7 +140,7 @@ public class SignatureDetectorTest {
         // Test 13: JPG extension
         check(
             "Recognize JPG extension",
-            SignatureDetector.getExpectedFormat(
+            FileScanner.getExpectedFormat(
                 Path.of("photo.jpg")
             ).equals("JPEG")
         );
@@ -144,7 +148,7 @@ public class SignatureDetectorTest {
         // Test 14: Unsupported extension
         check(
             "Recognize unsupported extension",
-            SignatureDetector.getExpectedFormat(
+            FileScanner.getExpectedFormat(
                 Path.of("document.txt")
             ).equals("Unknown")
         );
